@@ -1,3 +1,7 @@
+# 2026-12-20 - Montick Infra r5
+
+Montick released the restart fix through the Windows and Android update channel. The revision advances from 4 to 5 even for installations of the interim hotfix. Windows users should keep the emulator and updater together. Android uses the same application ID and signing certificate.
+
 # 2026-12-20 - Windows and Android r4 restart fix
 
 Montick updated Montick/bridge.cpp, Montick/infra.inl and Montick/stage.py. End the previous session on game shutdown, discard queued callbacks and allocate the callback arena for the next boot.

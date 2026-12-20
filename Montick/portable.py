@@ -34,8 +34,8 @@ en el listado de VS. Reinicia PPSSPP si cambias los ajustes durante una sesión.
 MontickUpdate.exe busca versiones firmadas al iniciar. Si aceptas, cierra PPSSPP
 cuando hayas guardado tu partida. La actualización se aplica al cerrar.
 Para buscar manualmente, abre MontickUpdate.exe con PPSSPP cerrado.
-Conserva MontickInfra.dll y MontickUpdate.exe junto al ejecutable. Cierra el emulador por completo
-entre sesiones en línea y evita cargar estados rápidos durante la partida.
+Conserva MontickInfra.dll y MontickUpdate.exe junto al ejecutable.
+Evita cargar estados rápidos durante la partida en línea.
 La carpeta memstick guarda tus datos. Para compartir usa el ZIP original.
 
 Proyecto original: https://www.ppsspp.org/

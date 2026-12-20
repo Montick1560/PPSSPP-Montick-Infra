@@ -1,4 +1,4 @@
-# PPSSPP 2.0 - Montick Infra (unofficial)
+# PPSSPP 2.0 - Montick Infra r5 (unofficial)
 
 This fork adds Patapon 3 infrastructure multiplayer to PPSSPP 2.0. It is independent of the [PPSSPP project](https://github.com/hrydgard/ppsspp).
 
@@ -12,7 +12,8 @@ git clone --recurse-submodules https://github.com/Montick1560/PPSSPP-Montick-Inf
 
 | Tag | Build |
 | --- | --- |
-| [r4-restart](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r4-restart) | Windows x64 and Android arm64 direct downloads with the restart fix. This is the code on main. |
+| [r5](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r5) | Windows x64 and Android arm64 with the restart fix through the updater and direct downloads. |
+| [r4-restart](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r4-restart) | Earlier Windows and Android hotfix offered as a direct download with revision 4. |
 | [r4](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r4) | Windows and Android update channel with download progress. |
 | [r4-switch](https://github.com/Montick1560/PPSSPP-Montick-Infra/blob/r4-switch/Montick/SWITCH.md) | Standalone Switch client. Check out this tag before following the Switch instructions. |
 | [r3](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r3) | Windows and Android with UCES01422 support. |
