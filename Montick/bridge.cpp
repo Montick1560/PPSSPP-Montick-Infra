@@ -136,3 +136,16 @@ API uint32_t Poll(uint8_t *ram, uint32_t *args) {
 	memcpy(args, c.a, sizeof(c.a));
 	return c.fn;
 }
+
+void montick_drain_matching();
+API void MontickReset() {
+	montick_drain_matching();
+	recomp_context ctx{};
+	imports.at("sceNetInetTerm")(nullptr, &ctx);
+	GuestCall stale;
+	while (queue.size())
+		queue.pop(&stale, 0);
+	arena = 0;
+	std::lock_guard<std::mutex> guard(lobby().lock);
+	lobby().value = nlohmann::json::object();
+}

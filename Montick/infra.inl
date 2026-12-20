@@ -4,6 +4,7 @@ extern u32_le __CreateHLELoop(u32_le *, const char *, const char *, const char *
 #include "Core/ELF/ParamSFO.h"
 #ifdef MONTICK_ANDROID
 extern "C" void MontickProfile(const char *, const char *, const char *, int);
+extern "C" void MontickReset();
 extern "C" void MontickStart(u32, u32, const u8 *);
 extern "C" int MontickInvoke(const char *, u32, u8 *, u32 *);
 extern "C" u32 MontickPoll(u8 *, u32 *);
@@ -22,7 +23,8 @@ static ProfileFn profile;
 static InitFn start;
 static InvokeFn invoke;
 static PollFn poll;
-static bool active, retired;
+static bool active, retired, spawned;
+static void (*resetSession)();
 static std::deque<std::vector<HLEFunction>> tables;
 static std::map<const HLEFunction *, HLEFunc> originals;
 
@@ -32,6 +34,7 @@ static bool Load() {
 #ifdef MONTICK_ANDROID
 	profile = MontickProfile;
 	start = MontickStart;
+	resetSession = MontickReset;
 	invoke = MontickInvoke;
 	poll = MontickPoll;
 #else
@@ -40,6 +43,7 @@ static bool Load() {
 	if (!lib)
 		return false;
 	profile = (ProfileFn)GetProcAddress(lib, "MontickProfile");
+	resetSession = (void (*)())GetProcAddress(lib, "MontickReset");
 	start = (InitFn)GetProcAddress(lib, "Start");
 	invoke = (InvokeFn)GetProcAddress(lib, "Invoke");
 	poll = (PollFn)GetProcAddress(lib, "Poll");
@@ -123,7 +127,6 @@ static void Dispatch(MIPSState *mips) {
 	}
 	// Start once the game has created the request. Running it synchronously
 	// races the request ID that DxD stores after returning from this syscall.
-	static bool spawned = false;
 	if (!spawned && f->ID == 0xCD86A656) {
 		u32_le code[3]{};
 		u32 entry = __CreateHLELoop(code, "MontickNP", "MontickPoll", "MontickCallbacks");
@@ -179,8 +182,14 @@ static void Install(HLEModule &m) {
 	}
 }
 static void Shutdown() {
-	// The native client owns background threads. Never attach an old session to another boot.
-	retired |= active;
+	// Older client DLLs cannot drain their workers safely across boots.
+	if (active) {
+		if (resetSession)
+			resetSession();
+		else
+			retired = true;
+	}
+	spawned = false;
 	active = false;
 	originals.clear();
 	tables.clear();
