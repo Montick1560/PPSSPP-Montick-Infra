@@ -1,4 +1,4 @@
-# PPSSPP 2.0 - Montick Infra r3 (unofficial)
+# PPSSPP 2.0 - Montick Infra r4 (unofficial)
 
 See [client changes, build instructions and license](Montick/README.md). This distribution is independent of the PPSSPP project.
 

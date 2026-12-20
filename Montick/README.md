@@ -1,4 +1,4 @@
-# Montick Infra r3
+# Montick Infra r4
 
 Independent PPSSPP 2.0 client for Windows x64 and Android arm64, modified 2026-12-20. See [changes](CHANGES.md). Based on https://github.com/hrydgard/ppsspp at 30ac244e064748164c2ea4a135a597761aa1ab63. The client subset under client/ is from runtime 32f6f9f65e7f3cc92cd6f0e182033688cd7a4f46. See [GPL v2 and notices](../LICENSE.TXT), [runtime license](client/LICENSE) and the individual third-party notices. Retain these notices on redistribution.
 

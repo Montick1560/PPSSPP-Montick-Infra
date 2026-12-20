@@ -1,4 +1,4 @@
-# 2026-12-20 - Montick Infra r3
+# 2026-12-20 - Montick Infra r4
 
 Modified by Montick relative to PPSSPP v2.0. Changes include HLE routing, Windows loading, Android JNI and packaging, lobby identity and privacy, localizations, build compatibility, and update checks.
 
@@ -25,3 +25,5 @@ Modified by Montick relative to PPSSPP v2.0. Changes include HLE routing, Window
 Added Montick/, plus MontickUpdate.java and TlsBridge.java under android/src/org/ppsspp/ppsspp/. Omitted upstream signing containers. Client sources under Montick/client are a GPLv2 runtime subset with deployment references removed from comments. The Android build script takes local toolchain paths.
 
 Revision 3 adds UCES01422 to the existing INFN00001 dispatch filter on Windows and Android.
+
+Revision 4 displays download progress and verification status on Windows and Android. Users can cancel before installation. Android offers a retry on failed downloads.
