@@ -1,6 +1,24 @@
-# PPSSPP 2.0 - Montick Infra r4 (unofficial)
+# PPSSPP 2.0 - Montick Infra (unofficial)
 
-See [client changes, build instructions and license](Montick/README.md). This distribution is independent of the PPSSPP project.
+This fork adds Patapon 3 infrastructure multiplayer to PPSSPP 2.0. It is independent of the [PPSSPP project](https://github.com/hrydgard/ppsspp).
+
+Start with the [build instructions](Montick/README.md) and [license notices](LICENSE.TXT). Clone with submodules to get the pinned dependencies.
+
+~~~sh
+git clone --recurse-submodules https://github.com/Montick1560/PPSSPP-Montick-Infra.git
+~~~
+
+## Client source by release
+
+| Tag | Build |
+| --- | --- |
+| [r4-restart](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r4-restart) | Windows x64 direct download with the restart fix. This is the code on main. |
+| [r4](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r4) | Windows and Android update channel with download progress. |
+| [r4-switch](https://github.com/Montick1560/PPSSPP-Montick-Infra/blob/r4-switch/Montick/SWITCH.md) | Standalone Switch client. Check out this tag before following the Switch instructions. |
+| [r3](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r3) | Windows and Android with UCES01422 support. |
+| [r2](https://github.com/Montick1560/PPSSPP-Montick-Infra/tree/r2) | Earlier Windows and Android clients. |
+
+The repository contains the emulator and client integration. Supply your own game and save data.
 
 ---
 

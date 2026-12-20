@@ -1,3 +1,7 @@
+# 2026-12-20 - Windows r4 restart fix
+
+Montick updated Montick/bridge.cpp, Montick/infra.inl and Montick/stage.py. End the previous session on game shutdown, discard queued callbacks and allocate the callback arena for the next boot.
+
 # 2026-12-20 - Montick Infra r4
 
 Modified by Montick relative to PPSSPP v2.0. Changes include HLE routing, Windows loading, Android JNI and packaging, lobby identity and privacy, localizations, build compatibility, and update checks.
