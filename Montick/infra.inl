@@ -83,15 +83,16 @@ static void SeparateStreams(u32 base) {
 }
 static void Dispatch(MIPSState *mips) {
 	auto f = g_stack[0];
-	if (!active && g_paramSFO.GetValueString("DISC_ID") != "INFN00001") {
-		auto original = originals.at(f);
-		if (original)
-			original(mips);
-		else
-			RETURN(hleNoLog(-1));
-		return;
-	}
 	if (!active) {
+		const auto discID = g_paramSFO.GetValueString("DISC_ID");
+		if (discID != "INFN00001" && discID != "UCES01422") {
+			auto original = originals.at(f);
+			if (original)
+				original(mips);
+			else
+				RETURN(hleNoLog(-1));
+			return;
+		}
 		u8 mac[6]{};
 		auto str = getenv("MONTICK_MAC");
 		if (!str ||
