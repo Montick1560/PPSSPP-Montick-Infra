@@ -477,12 +477,12 @@ DisableHLEFlags HLEGetUnavailableDisableFlags() {
 	return g_unavailableDisableFlags;
 }
 
-#if defined(_WIN64) || defined(MONTICK_ANDROID)
+#if defined(_WIN64) || defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 #include "../../Montick/infra.inl"
 #endif
 void HLEInit() {
 	RegisterAllModules();
-#if defined(_WIN64) || defined(MONTICK_ANDROID)
+#if defined(_WIN64) || defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 	if (Montick::Enabled() && !Montick::retired) {
 		Register_sceNpMatching2();
 		Montick::RegisterCallbacks();
@@ -562,7 +562,7 @@ void HLEDoState(PointerWrap &p) {
 void HLEShutdown() {
 	hleAfterSyscall = HLE_AFTER_NOTHING;
 	moduleDB.clear();
-#if defined(_WIN64) || defined(MONTICK_ANDROID)
+#if defined(_WIN64) || defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 	Montick::Shutdown();
 #endif
 	for (auto &call : enqueuedMipsCalls) {
@@ -581,7 +581,7 @@ int GetNumRegisteredHLEModules() {
 
 void RegisterHLEModule(std::string_view name, int numFunctions, const HLEFunction *funcTable) {
 	HLEModule module = {name, numFunctions, funcTable};
-#if defined(_WIN64) || defined(MONTICK_ANDROID)
+#if defined(_WIN64) || defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 	Montick::Install(module);
 #endif
 	moduleDB.push_back(module);

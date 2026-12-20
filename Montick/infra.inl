@@ -2,7 +2,7 @@ extern u32_le __CreateHLELoop(u32_le *, const char *, const char *, const char *
 #include "Core/HLE/sceNp2.h"
 #include "Core/HLE/sceKernelMemory.h"
 #include "Core/ELF/ParamSFO.h"
-#ifdef MONTICK_ANDROID
+#if defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 extern "C" void MontickProfile(const char *, const char *, const char *, int);
 extern "C" void MontickStart(u32, u32, const u8 *);
 extern "C" int MontickInvoke(const char *, u32, u8 *, u32 *);
@@ -29,7 +29,7 @@ static std::map<const HLEFunction *, HLEFunc> originals;
 static bool Load() {
 	if (!getenv("MONTICK_INFRA") || strcmp(getenv("MONTICK_INFRA"), "1") != 0 || !getenv("PSPRECOMP_INFRA_SERVER"))
 		return false;
-#ifdef MONTICK_ANDROID
+#if defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 	profile = MontickProfile;
 	start = MontickStart;
 	invoke = MontickInvoke;
@@ -94,7 +94,11 @@ static void Dispatch(MIPSState *mips) {
 			return;
 		}
 		u8 mac[6]{};
+		#ifdef MONTICK_SWITCH
+		auto str = g_Config.sMACAddress.c_str();
+#else
 		auto str = getenv("MONTICK_MAC");
+#endif
 		if (!str ||
 			sscanf(str, "%hhx:%hhx:%hhx:%hhx:%hhx:%hhx", mac, mac + 1, mac + 2, mac + 3, mac + 4, mac + 5) != 6) {
 			RETURN(hleNoLog(-1));

@@ -179,7 +179,7 @@ public:
     bool connect(int fd, const std::string& host, Clock::time_point deadline) {
         fd_ = fd;
         // Mozilla's roots, copied beside the .nro by tools/switch_build.py; the working directory is the game folder.
-        if (mbedtls_x509_crt_parse_file(&ca_, "cacert.pem") < 0 || ca_.version == 0)
+        if (mbedtls_x509_crt_parse_file(&ca_, "/switch/ppsspp-montick/cacert.pem") < 0 || ca_.version == 0)
             return tls_fail("no CA bundle (cacert.pem next to the game): wss:// refused");
         static const char pers[] = "psprecomp-infra";
         if (mbedtls_ctr_drbg_seed(&drbg_, entropy, nullptr, reinterpret_cast<const unsigned char*>(pers),

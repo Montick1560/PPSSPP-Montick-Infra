@@ -94,6 +94,9 @@ SDLJoystick *joystick = NULL;
 
 #if PPSSPP_PLATFORM(SWITCH)
 #include <sys/iosupport.h>  // devoptab_list
+// Share SDL's libnx socket service with the infrastructure client.
+static bool montickSocketsReady;
+bool psp_switch_net_startup() { return montickSocketsReady; }
 #define LIBNX_SWKBD_LIMIT 500 // enforced by HOS
 extern u32 __nx_applet_type; // Not exposed through a header?
 #endif
@@ -2094,7 +2097,7 @@ int main(int argc, char *argv[]) {
 	g_logManager.EnableOutput(LogOutput::Stdio);
 
 #ifdef HAVE_LIBNX
-	socketInitializeDefault();
+	montickSocketsReady = R_SUCCEEDED(socketInitializeDefault());
 	if (nxlinkStdio() < 0) {
 		// No nxlink host to log to. svcOutputDebugString reaches a debugger, and emulators
 		// (Ryujinx) put it in their own log.
@@ -2265,7 +2268,12 @@ int main(int argc, char *argv[]) {
 	// Mac / Linux
 	char path[2048] = {};
 #if PPSSPP_PLATFORM(SWITCH)
-	strcpy(path, "/switch/ppsspp/");
+	strcpy(path, "/switch/ppsspp-montick/");
+	setenv("MONTICK_INFRA", "1", 1);
+	setenv("PSPRECOMP_INFRA_SERVER", "wss://online.montick.app/infra", 1);
+	setenv("PSPRECOMP_ONLINE_IDENT_FILE", "/switch/ppsspp-montick/montick.id", 1);
+	setenv("PSPRECOMP_INFRA_DIRECT", "0", 1);
+	setenv("PSPRECOMP_P3_EIGHT", "0", 1);
 #else
 	const char *the_path = getenv("HOME");
 	if (!the_path) {

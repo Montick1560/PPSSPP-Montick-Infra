@@ -357,7 +357,7 @@ static constexpr ConfigSetting generalSettings[] = {
 	ConfigSetting("ShowDebuggerOnLoad", SETTING(g_Config, bShowDebuggerOnLoad), false, CfgFlag::DEFAULT),
 	ConfigSetting("ShowImDebugger", SETTING(g_Config, bShowImDebugger), false, CfgFlag::DONT_SAVE),
 	ConfigSetting(
-#if defined(_WIN64) || defined(MONTICK_ANDROID)
+#if defined(_WIN64) || defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 		"MontickCheckForUpdates",
 #else
 		"CheckForNewVersion",
@@ -1447,8 +1447,13 @@ static constexpr const char *chatButtonPositionNames[] = { "Bottom Left", "Botto
 
 static constexpr const char *chatScreenPositionNames[] = { "Bottom Left", "Bottom Center", "Bottom Right", "Top Left", "Top Center", "Top Right" };
 
+#ifdef MONTICK_SWITCH
+static constexpr bool montickNetworkDefaults = true;
+#else
+static constexpr bool montickNetworkDefaults = false;
+#endif
 static constexpr ConfigSetting networkSettings[] = {
-	ConfigSetting("EnableWlan", SETTING(g_Config, bEnableWlan), false, CfgFlag::PER_GAME)
+	ConfigSetting("EnableWlan", SETTING(g_Config, bEnableWlan), montickNetworkDefaults, CfgFlag::PER_GAME)
 		.Label(I18NCat::NETWORKING, "Enable networking", "Enable networking/wlan (beta)"),
 	ConfigSetting("EnableAdhocServer", SETTING(g_Config, bEnableAdhocServer), false, CfgFlag::PER_GAME)
 		.Label(I18NCat::NETWORKING, "Enable built-in ad hoc server"),
@@ -1478,7 +1483,7 @@ static constexpr ConfigSetting networkSettings[] = {
 	ConfigSetting("InfrastructureUsername", SETTING(g_Config, sInfrastructureUsername), &DefaultInfrastructureUsername, CfgFlag::PER_GAME),
 	ConfigSetting("MontickIncognito", SETTING(g_Config, bMontickIncognito), false, CfgFlag::PER_GAME)
 		.Label(I18NCat::NETWORKING, "Montick: Hide hero in VS"),
-	ConfigSetting("InfrastructureAutoDNS", SETTING(g_Config, bInfrastructureAutoDNS), true, CfgFlag::PER_GAME)
+	ConfigSetting("InfrastructureAutoDNS", SETTING(g_Config, bInfrastructureAutoDNS), !montickNetworkDefaults, CfgFlag::PER_GAME)
 		.Label(I18NCat::NETWORKING, "Autoconfigure"),
 	ConfigSetting("AllowSavestateWhileConnected", SETTING(g_Config, bAllowSavestateWhileConnected), false, CfgFlag::DONT_SAVE),
 	ConfigSetting("AllowSpeedControlWhileConnected", SETTING(g_Config, bAllowSpeedControlWhileConnected), false, CfgFlag::PER_GAME)
@@ -1983,7 +1988,7 @@ void Config::Load(const char *iniFileName, const char *controllerIniFilename) {
 		}
 	}
 
-#if defined(_WIN64) || defined(MONTICK_ANDROID)
+#if defined(_WIN64) || defined(MONTICK_ANDROID) || defined(MONTICK_SWITCH)
 	// The platform-specific Montick updater owns this channel. Ignore stock notices.
 	sUpgradeMessage.clear();
 	sUpgradeVersion.clear();
