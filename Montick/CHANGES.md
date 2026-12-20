@@ -1,4 +1,4 @@
-# 2026-12-20 - Windows r4 restart fix
+# 2026-12-20 - Windows and Android r4 restart fix
 
 Montick updated Montick/bridge.cpp, Montick/infra.inl and Montick/stage.py. End the previous session on game shutdown, discard queued callbacks and allocate the callback arena for the next boot.
 
